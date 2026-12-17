@@ -1,0 +1,25 @@
+{
+  "name": "shamali-parvin",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "lucide-react": "^1.93.0",
+    "mixitup": "^3.3.2",
+    "next": "^16.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.2",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5"
+  }
+}
