@@ -126,7 +126,7 @@ export default function StatsCounterSection() {
                   <span className="h-2 w-2 rounded-full bg-[#2D5A4C]/50 dark:bg-[#6EB89F]/60" />
                 </div>
 
-                <p className="mt-5 font-display text-4xl font-semibold tracking-tight text-[#141413] dark:text-[#F4F1EA] sm:text-5xl">
+                <p className="mt-5 section-title-manrope text-4xl font-semibold tracking-tight text-[#141413] dark:text-[#F4F1EA] sm:text-5xl">
                   <AnimatedNumber
                     target={stat.target}
                     suffix={stat.suffix}

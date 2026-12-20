@@ -14,7 +14,7 @@ export default function Footer() {
             <BrandLogo size={40} />
           </Link>
           <div>
-            <p className="font-display text-xl font-semibold text-[#141413] dark:text-[#F4F1EA]">
+            <p className="section-title-manrope text-xl font-semibold text-[#141413] dark:text-[#F4F1EA]">
               {SITE_META.name}
             </p>
             <p className="mt-0.5 text-xs font-medium text-[#5A5751] dark:text-[#A29E95]">

@@ -1,4 +1,4 @@
-import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { Manrope, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
@@ -11,6 +11,12 @@ const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-plus-jakarta",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope-local",
   display: "swap",
 });
 
@@ -92,7 +98,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${plusJakarta.variable} ${playfairDisplay.variable}`}
+      className={`${plusJakarta.variable} ${manrope.variable} ${playfairDisplay.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

@@ -33,7 +33,7 @@ export default function ExperienceSection() {
                     </span>
                   </div>
 
-                  <h3 className="mt-4 font-display text-2xl font-semibold text-[#141413] dark:text-[#F4F1EA]">
+                  <h3 className="mt-4 section-title-manrope text-2xl font-semibold text-[#141413] dark:text-[#F4F1EA]">
                     {item.role}
                   </h3>
                   <p className="mt-0.5 text-sm font-semibold text-[#2D5A4C] dark:text-[#6EB89F]">
@@ -62,7 +62,7 @@ export default function ExperienceSection() {
                   key={group.group}
                   className="rounded-3xl border border-[#E5DFD5] bg-[#FAF8F5] p-6 dark:border-[#272A33] dark:bg-[#15171C]"
                 >
-                  <h3 className="font-display text-xl font-semibold text-[#141413] dark:text-[#F4F1EA]">
+                  <h3 className="section-title-manrope text-xl font-semibold text-[#141413] dark:text-[#F4F1EA]">
                     {group.group}
                   </h3>
                   <div className="mt-3.5 flex flex-wrap gap-2">

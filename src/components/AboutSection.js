@@ -42,9 +42,9 @@ export default function AboutSection() {
             <p className="section-eyebrow text-[#C85A32] dark:text-[#E87A54]">
               01 / About Me
             </p>
-            <h2 className="section-title mt-3 text-3xl text-[#141413] dark:text-[#F4F1EA] sm:text-4xl lg:text-5xl">
+            <h2 className="section-title section-title-manrope mt-3 text-3xl text-[#141413] dark:text-[#F4F1EA] sm:text-4xl lg:text-5xl">
               Data-backed marketing paired with{" "}
-              <span className="italic text-[#2D5A4C] dark:text-[#6EB89F]">conversion</span>{" "}
+              <span className=" text-[#C85A32] dark:text-[#E87A54]">conversion</span>{" "}
               discipline.
             </h2>
 

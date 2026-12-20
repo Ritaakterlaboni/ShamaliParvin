@@ -63,7 +63,7 @@ export default function HeroSlider() {
             Hello, I&apos;m
           </p>
 
-          <h1 className="font-display text-5xl font-semibold leading-[1.06] tracking-tight text-[#141413] dark:text-[#F4F1EA] sm:text-6xl lg:text-7xl">
+          <h1 className="section-title-manrope text-5xl font-semibold leading-[1.06] tracking-tight text-[#141413] dark:text-[#F4F1EA] sm:text-6xl lg:text-7xl">
             Shamali <span className="text-[#C85A32] dark:text-[#E87A54]">Parvin.</span>
           </h1>
 
@@ -142,7 +142,7 @@ export default function HeroSlider() {
                 <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md">
                   {currentSlide.eyebrow}
                 </span>
-                <p className="mt-2.5 max-w-md font-display text-xl font-semibold leading-snug text-white sm:text-2xl">
+                <p className="mt-2.5 max-w-md section-title-manrope text-xl font-semibold leading-snug text-white sm:text-2xl">
                   {currentSlide.headline}
                 </p>
                 <p className="mt-1.5 max-w-md text-xs text-white/80 sm:text-sm">

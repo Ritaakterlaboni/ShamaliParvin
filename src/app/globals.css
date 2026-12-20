@@ -223,10 +223,14 @@
 }
 
 .section-title {
-  font-family: var(--font-display);
+  font-family: var(--font-manrope-local), ui-sans-serif, system-ui, sans-serif;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.14;
+}
+
+.section-title-manrope {
+  font-family: var(--font-manrope-local), ui-sans-serif, system-ui, sans-serif;
 }
 
 @keyframes kenBurns {

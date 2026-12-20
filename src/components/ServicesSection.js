@@ -56,7 +56,7 @@ export default function ServicesSection() {
                       </span>
                     </div>
 
-                    <h3 className="mt-6 font-display text-2xl font-semibold leading-snug text-[#141413] dark:text-[#F4F1EA]">
+                    <h3 className="mt-6 section-title-manrope text-2xl font-semibold leading-snug text-[#141413] dark:text-[#F4F1EA]">
                       {service.title}
                     </h3>
                     <p className="mt-3 text-sm leading-relaxed text-[#5A5751] dark:text-[#A29E95]">

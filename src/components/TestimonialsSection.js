@@ -33,7 +33,7 @@ export default function TestimonialsSection() {
             </span>
           </div>
 
-          <blockquote className="mt-7 font-display text-2xl font-medium leading-snug text-[#141413] dark:text-[#F4F1EA] sm:text-3xl lg:text-4xl">
+          <blockquote className="mt-7 section-title-manrope text-2xl font-medium leading-snug text-[#141413] dark:text-[#F4F1EA] sm:text-3xl lg:text-4xl">
             &ldquo;{current.quote}&rdquo;
           </blockquote>
 

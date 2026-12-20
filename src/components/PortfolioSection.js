@@ -231,7 +231,7 @@ export default function PortfolioSection() {
             <p className="section-eyebrow text-[#C85A32] dark:text-[#E87A54]">
               03 / Selected Portfolio
             </p>
-            <h2 className="section-title mt-3 text-3xl text-[#141413] dark:text-[#F4F1EA] sm:text-4xl lg:text-5xl">
+            <h2 className="section-title section-title-manrope mt-3 text-3xl text-[#141413] dark:text-[#F4F1EA] sm:text-4xl lg:text-5xl">
               Growth campaigns, Shopify funnels &amp; tracking systems.
             </h2>
           </div>
@@ -353,7 +353,7 @@ export default function PortfolioSection() {
                     </span>
                   </div>
 
-                  <h3 className="mt-2 line-clamp-3 font-display text-2xl font-semibold leading-snug text-[#141413] dark:text-[#F4F1EA]">
+                  <h3 className="mt-2 line-clamp-3 section-title-manrope text-2xl font-semibold leading-snug text-[#141413] dark:text-[#F4F1EA]">
                     <Link
                       href={`/projects/${project.slug}`}
                       className="transition-colors hover:text-[#C85A32] dark:hover:text-[#E87A54]"
@@ -451,7 +451,7 @@ export default function PortfolioSection() {
 
               <h3
                 id="project-modal-title"
-                className="mt-3 font-display text-3xl font-semibold text-[#141413] dark:text-[#F4F1EA] sm:text-4xl"
+                className="mt-3 section-title-manrope text-3xl font-semibold text-[#141413] dark:text-[#F4F1EA] sm:text-4xl"
               >
                 {selectedProject.title}
               </h3>
@@ -463,7 +463,7 @@ export default function PortfolioSection() {
               <div className="mt-6 grid grid-cols-1 gap-4 rounded-2xl border border-[#E5DFD5] bg-white p-4 dark:border-[#272A33] dark:bg-[#0C0D10] sm:grid-cols-3">
                 {selectedProject.metrics.map((metric) => (
                   <div key={metric.label}>
-                    <p className="font-display text-2xl font-semibold text-[#141413] dark:text-[#F4F1EA]">
+                    <p className="section-title-manrope text-2xl font-semibold text-[#141413] dark:text-[#F4F1EA]">
                       {metric.value}
                     </p>
                     <p className="text-xs font-medium text-[#5A5751] dark:text-[#A29E95]">

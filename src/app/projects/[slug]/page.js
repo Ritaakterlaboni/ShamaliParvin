@@ -126,7 +126,7 @@ export default async function ProjectDetailPage({ params }) {
               key={metric.label}
               className="rounded-3xl border border-[#E5DFD5] bg-white p-6 dark:border-[#272A33] dark:bg-[#15171C]"
             >
-              <p className="font-display text-3xl font-semibold text-[#141413] dark:text-[#F4F1EA] sm:text-4xl">
+              <p className="section-title-manrope text-3xl font-semibold text-[#141413] dark:text-[#F4F1EA] sm:text-4xl">
                 {metric.value}
               </p>
               <p className="mt-1 text-xs font-medium text-[#5A5751] dark:text-[#A29E95]">
@@ -203,7 +203,7 @@ export default async function ProjectDetailPage({ params }) {
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#5A5751] dark:text-[#A29E95]">
                 Next Case Study
               </p>
-              <p className="mt-1 font-display text-2xl font-semibold text-[#141413] transition group-hover:text-[#C85A32] dark:text-[#F4F1EA] dark:group-hover:text-[#E87A54] sm:text-3xl">
+              <p className="mt-1 section-title-manrope text-2xl font-semibold text-[#141413] transition group-hover:text-[#C85A32] dark:text-[#F4F1EA] dark:group-hover:text-[#E87A54] sm:text-3xl">
                 {nextProject.title}
               </p>
             </div>

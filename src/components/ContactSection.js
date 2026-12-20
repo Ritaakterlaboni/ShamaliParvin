@@ -96,9 +96,9 @@ export default function ContactSection() {
             <p className="section-eyebrow text-[#C85A32] dark:text-[#E87A54]">
               06 / Start a Growth Conversation
             </p>
-            <h2 className="section-title mt-3 text-3xl text-[#141413] dark:text-[#F4F1EA] sm:text-4xl lg:text-5xl">
+            <h2 className="section-title section-title-manrope mt-3 text-3xl text-[#141413] dark:text-[#F4F1EA] sm:text-4xl lg:text-5xl">
               Let&apos;s scale your{" "}
-              <span className="italic text-[#C85A32] dark:text-[#E87A54]">marketing</span>{" "}
+              <span className="text-[#C85A32] dark:text-[#E87A54]">marketing</span>{" "}
               results together.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#5A5751] dark:text-[#A29E95]">

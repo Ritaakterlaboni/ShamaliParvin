@@ -40,7 +40,7 @@ export default function AwardsSection() {
             <p className="section-eyebrow text-[#C85A32] dark:text-[#E87A54]">
               04 / Awards &amp; Certifications
             </p>
-            <h2 className="section-title mt-3 text-3xl text-[#141413] dark:text-[#F4F1EA] sm:text-4xl lg:text-5xl">
+            <h2 className="section-title section-title-manrope mt-3 text-3xl text-[#141413] dark:text-[#F4F1EA] sm:text-4xl lg:text-5xl">
               Recognized credentials &amp; platform certifications.
             </h2>
           </div>
@@ -84,7 +84,7 @@ export default function AwardsSection() {
                       </span>
                     </div>
 
-                    <h3 className="mt-3 font-display text-xl font-semibold leading-snug text-[#141413] dark:text-[#F4F1EA]">
+                    <h3 className="mt-3 section-title-manrope text-xl font-semibold leading-snug text-[#141413] dark:text-[#F4F1EA]">
                       {item.title}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[#5A5751] dark:text-[#A29E95]">
@@ -136,7 +136,7 @@ export default function AwardsSection() {
               </p>
               <h3
                 id="award-modal-title"
-                className="mt-1.5 font-display text-2xl font-semibold text-[#141413] dark:text-[#F4F1EA]"
+                className="mt-1.5 section-title-manrope text-2xl font-semibold text-[#141413] dark:text-[#F4F1EA]"
               >
                 {selectedAward.title}
               </h3>
