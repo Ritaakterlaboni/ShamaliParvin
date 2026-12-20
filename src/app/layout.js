@@ -3,9 +3,9 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import FloatingBrandLink from "@/components/FloatingBrandLink";
 import BrandLogo from "@/components/BrandLogo";
 import { SITE_META } from "@/data/portfolio";
-import Link from "next/link";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -102,13 +102,9 @@ export default function RootLayout({ children }) {
           <Navbar />
           <main>{children}</main>
           <Footer />
-          <Link
-            href="/#hero"
-            aria-label="Back to home"
-            className="fixed bottom-5 left-5 z-40"
-          >
+          <FloatingBrandLink>
             <BrandLogo size={36} />
-          </Link>
+          </FloatingBrandLink>
         </ThemeProvider>
       </body>
     </html>
