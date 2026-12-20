@@ -136,7 +136,7 @@ export default function Navbar() {
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
           ? "border-b border-[#E5DFD5]/85 bg-[#FAF8F5]/90 py-3 shadow-xs backdrop-blur-xl dark:border-[#272A33]/85 dark:bg-[#0C0D10]/90"
-          : "bg-[#FAF8F5]/60 py-4 backdrop-blur-md dark:bg-[#0C0D10]/60"
+          : "bg-[#FAF8F5]/60 py-4 backdrop-blur-md dark:bg-[#0C0D10]/60 border-transparent"
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">

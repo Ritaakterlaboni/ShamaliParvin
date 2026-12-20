@@ -15,8 +15,8 @@ import {
 import { PORTFOLIO_CATEGORIES, PROJECTS } from "@/data/portfolio";
 import ScrollReveal from "./ScrollReveal";
 
-const SLIDE_GAP = 28;
 const AUTO_SLIDE_DELAY = 5000;
+const MAX_SLIDES_PER_VIEW = 3;
 
 export default function PortfolioSection() {
   const [activeFilter, setActiveFilter] = useState("all");
@@ -39,8 +39,9 @@ export default function PortfolioSection() {
   const projectCount = filteredProjects.length;
   const visibleCount = Math.max(1, Math.min(slidesPerView, projectCount));
   const loopable = projectCount > 1;
-  const cloneCount = loopable ? visibleCount : 0;
-  const cardColumns = loopable ? visibleCount : slidesPerView;
+  const cloneCount = loopable
+    ? Math.min(MAX_SLIDES_PER_VIEW, projectCount)
+    : 0;
   const currentIndex =
     activeIndex === projectCount
       ? 0
@@ -286,13 +287,14 @@ export default function PortfolioSection() {
             <div className="min-w-0 overflow-hidden">
             <div
               onTransitionEnd={handleTrackTransitionEnd}
-              className={`flex items-stretch gap-7 ${
+              data-columns={Math.min(MAX_SLIDES_PER_VIEW, projectCount)}
+              className={`portfolio-track flex items-stretch gap-7 ${
                 isTransitionEnabled
                   ? "transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   : "transition-none"
               } motion-reduce:transition-none`}
               style={{
-                transform: `translateX(calc(-${((cloneCount + activeIndex) * 100) / cardColumns}% - ${((cloneCount + activeIndex) * SLIDE_GAP) / cardColumns}px))`,
+                "--portfolio-offset": `${cloneCount + activeIndex}`,
               }}
             >
           {trackSlides.map(({ project, index, clone }) => (
@@ -301,10 +303,7 @@ export default function PortfolioSection() {
               role="group"
               aria-roledescription="slide"
               aria-label={`${index + 1} of ${filteredProjects.length}`}
-              className="group flex min-h-[38.8125rem] min-w-0 shrink-0 flex-col overflow-hidden rounded-3xl border border-[#E5DFD5] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#C85A32]/50 hover:shadow-xl md:min-h-[37.5625rem] lg:min-h-[36.75rem] dark:border-[#272A33] dark:bg-[#15171C] dark:hover:border-[#E87A54]/50"
-              style={{
-                flexBasis: `calc((100% - ${SLIDE_GAP * (cardColumns - 1)}px) / ${cardColumns})`,
-              }}
+              className="portfolio-slide group flex min-h-[38.8125rem] min-w-0 shrink-0 flex-col overflow-hidden rounded-3xl border border-[#E5DFD5] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#C85A32]/50 hover:shadow-xl md:min-h-[37.5625rem] lg:min-h-[36.75rem] dark:border-[#272A33] dark:bg-[#15171C] dark:hover:border-[#E87A54]/50"
             >
               {/* Image Preview */}
               <div className="relative isolate aspect-[4/3] w-full overflow-hidden bg-[#F1ECE4] dark:bg-[#1E2128]">
@@ -317,7 +316,12 @@ export default function PortfolioSection() {
                 />
 
                 {/* Hover Quick Actions */}
-                <div className="portfolio-image-overlay absolute inset-0 box-border h-full w-full flex items-end justify-between bg-[#0C0D10]/30 bg-gradient-to-t from-[#0C0D10]/70 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 max-[374px]:flex-col max-[374px]:items-stretch max-[374px]:justify-end max-[374px]:gap-1">
+                <div
+                  aria-hidden="true"
+                  className="portfolio-image-scrim pointer-events-none absolute inset-0 bg-[#0C0D10]/30 bg-gradient-to-t from-[#0C0D10]/70 via-transparent to-transparent opacity-0 group-hover:opacity-100"
+                />
+
+                <div className="portfolio-image-overlay absolute inset-0 box-border flex items-end justify-between p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 max-[374px]:flex-col max-[374px]:items-stretch max-[374px]:justify-end max-[374px]:gap-1">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}

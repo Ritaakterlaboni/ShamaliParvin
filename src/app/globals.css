@@ -171,10 +171,46 @@
   }
 }
 
+.portfolio-track {
+  --portfolio-card-basis: 100%;
+  --portfolio-slide-step: calc(100% + 1.75rem);
+  transform: translateX(
+    calc(var(--portfolio-offset) * -1 * var(--portfolio-slide-step))
+  );
+}
+
+.portfolio-slide {
+  flex-basis: var(--portfolio-card-basis);
+}
+
+@media (min-width: 768px) {
+  .portfolio-track[data-columns="2"],
+  .portfolio-track[data-columns="3"] {
+    --portfolio-card-basis: calc((100% - 1.75rem) / 2);
+    --portfolio-slide-step: calc((100% + 1.75rem) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .portfolio-track[data-columns="3"] {
+    --portfolio-card-basis: calc((100% - 3.5rem) / 3);
+    --portfolio-slide-step: calc((100% + 1.75rem) / 3);
+  }
+}
+
 @media (hover: none), (max-width: 767px) {
+  .portfolio-image-scrim,
   .portfolio-image-overlay {
     opacity: 1;
   }
+}
+
+.portfolio-image-scrim {
+  transition: opacity 0s linear 300ms;
+}
+
+.group:hover .portfolio-image-scrim {
+  transition-delay: 0s;
 }
 
 /* Consistent typography system helpers */
