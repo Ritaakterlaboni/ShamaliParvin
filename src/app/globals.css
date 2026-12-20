@@ -171,6 +171,12 @@
   }
 }
 
+@media (hover: none), (max-width: 767px) {
+  .portfolio-image-overlay {
+    opacity: 1;
+  }
+}
+
 /* Consistent typography system helpers */
 .section-eyebrow {
   font-family: var(--font-sans);

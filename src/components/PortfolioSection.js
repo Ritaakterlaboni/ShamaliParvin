@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -23,7 +23,12 @@ export default function PortfolioSection() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [slidesPerView, setSlidesPerView] = useState(1);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isTransitionEnabled, setIsTransitionEnabled] = useState(true);
+  const isAnimatingRef = useRef(false);
+  const queuedMovesRef = useRef([]);
+  const transitionFrameRef = useRef(null);
+  const slidesPerViewRef = useRef(1);
+  const projectCountRef = useRef(PROJECTS.length);
 
   const filteredProjects =
     activeFilter === "all"
@@ -31,36 +36,158 @@ export default function PortfolioSection() {
       : PROJECTS.filter((project) =>
           project.filterClasses.split(/\s+/).includes(`cat-${activeFilter}`)
         );
-  const visibleCount = Math.max(1, Math.min(slidesPerView, filteredProjects.length));
-  const lastSlideIndex = Math.max(0, filteredProjects.length - visibleCount);
-  const currentIndex = Math.min(activeIndex, lastSlideIndex);
+  const projectCount = filteredProjects.length;
+  const visibleCount = Math.max(1, Math.min(slidesPerView, projectCount));
+  const loopable = projectCount > 1;
+  const cloneCount = loopable ? visibleCount : 0;
+  const cardColumns = loopable ? visibleCount : slidesPerView;
+  const currentIndex =
+    activeIndex === projectCount
+      ? 0
+      : activeIndex === -1
+        ? projectCount - 1
+        : activeIndex;
+  const originalSlides = filteredProjects.map((project, index) => ({
+    project,
+    index,
+    clone: null,
+  }));
+  const trackSlides = loopable
+    ? [
+        ...originalSlides.slice(-cloneCount).map((slide) => ({ ...slide, clone: "before" })),
+        ...originalSlides,
+        ...originalSlides.slice(0, cloneCount).map((slide) => ({ ...slide, clone: "after" })),
+      ]
+    : originalSlides;
+
+  const resetTrack = useCallback((nextIndex = 0) => {
+    isAnimatingRef.current = false;
+    queuedMovesRef.current = [];
+    setIsTransitionEnabled(false);
+    setActiveIndex(nextIndex);
+
+    if (transitionFrameRef.current !== null) {
+      window.cancelAnimationFrame(transitionFrameRef.current);
+    }
+    transitionFrameRef.current = window.requestAnimationFrame(() => {
+      transitionFrameRef.current = window.requestAnimationFrame(() => {
+        setIsTransitionEnabled(true);
+        transitionFrameRef.current = null;
+      });
+    });
+  }, []);
 
   useEffect(() => {
     const updateSlidesPerView = () => {
-      setSlidesPerView(window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1);
+      const nextSlidesPerView =
+        window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+      if (slidesPerViewRef.current === nextSlidesPerView) return;
+
+      slidesPerViewRef.current = nextSlidesPerView;
+      const nextIndex =
+        activeIndex < 0
+          ? Math.max(0, projectCountRef.current - 1)
+          : activeIndex >= projectCountRef.current
+            ? 0
+            : activeIndex;
+      resetTrack(nextIndex);
+      setSlidesPerView(nextSlidesPerView);
     };
 
     updateSlidesPerView();
     window.addEventListener("resize", updateSlidesPerView, { passive: true });
     return () => window.removeEventListener("resize", updateSlidesPerView);
-  }, []);
+  }, [activeIndex, resetTrack]);
+
+  useEffect(
+    () => () => {
+      if (transitionFrameRef.current !== null) {
+        window.cancelAnimationFrame(transitionFrameRef.current);
+      }
+      queuedMovesRef.current = [];
+      isAnimatingRef.current = false;
+    },
+    []
+  );
+
+  const moveSlide = useCallback(
+    (direction) => {
+      if (!loopable) return;
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setActiveIndex((index) => {
+          const normalizedIndex =
+            index === projectCount
+              ? 0
+              : index === -1
+                ? projectCount - 1
+                : index;
+          return ((normalizedIndex + direction + projectCount) % projectCount);
+        });
+        return;
+      }
+
+      if (isAnimatingRef.current) {
+        queuedMovesRef.current.push(direction);
+        return;
+      }
+
+      isAnimatingRef.current = true;
+      setActiveIndex((index) => index + direction);
+    },
+    [loopable, projectCount]
+  );
+
+  const handleTrackTransitionEnd = (event) => {
+    if (event.target !== event.currentTarget || event.propertyName !== "transform") {
+      return;
+    }
+
+    const isAfterClone = activeIndex === projectCount;
+    const isBeforeClone = activeIndex === -1;
+    if (isAfterClone || isBeforeClone) {
+      setIsTransitionEnabled(false);
+      setActiveIndex(isAfterClone ? 0 : projectCount - 1);
+
+      if (transitionFrameRef.current !== null) {
+        window.cancelAnimationFrame(transitionFrameRef.current);
+      }
+      transitionFrameRef.current = window.requestAnimationFrame(() => {
+        transitionFrameRef.current = window.requestAnimationFrame(() => {
+          setIsTransitionEnabled(true);
+          transitionFrameRef.current = window.requestAnimationFrame(() => {
+            const queuedDirection = queuedMovesRef.current.shift();
+            transitionFrameRef.current = null;
+            if (queuedDirection === undefined) {
+              isAnimatingRef.current = false;
+            } else {
+              setActiveIndex((index) => index + queuedDirection);
+            }
+          });
+        });
+      });
+      return;
+    }
+
+    const queuedDirection = queuedMovesRef.current.shift();
+    if (queuedDirection === undefined) {
+      isAnimatingRef.current = false;
+    } else {
+      setActiveIndex((index) => index + queuedDirection);
+    }
+  };
 
   useEffect(() => {
-    if (
-      isPaused ||
-      selectedProject ||
-      lastSlideIndex === 0 ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    if (selectedProject || !loopable) {
       return;
     }
 
     const timer = window.setTimeout(() => {
-      setActiveIndex(currentIndex >= lastSlideIndex ? 0 : currentIndex + 1);
+      moveSlide(1);
     }, AUTO_SLIDE_DELAY);
 
     return () => window.clearTimeout(timer);
-  }, [currentIndex, isPaused, lastSlideIndex, selectedProject]);
+  }, [activeIndex, loopable, moveSlide, selectedProject]);
 
   useEffect(() => {
     const onKeyDown = (event) => {
@@ -81,30 +208,21 @@ export default function PortfolioSection() {
   }, [selectedProject]);
 
   const handleFilterClick = (category) => {
+    const nextProjects =
+      category.key === "all"
+        ? PROJECTS
+        : PROJECTS.filter((project) =>
+            project.filterClasses.split(/\s+/).includes(`cat-${category.key}`)
+          );
+    projectCountRef.current = nextProjects.length;
     setActiveFilter(category.key);
-    setActiveIndex(0);
-  };
-
-  const moveSlide = (direction) => {
-    setActiveIndex((index) => {
-      const boundedIndex = Math.min(index, lastSlideIndex);
-      if (direction > 0) return boundedIndex >= lastSlideIndex ? 0 : boundedIndex + 1;
-      return boundedIndex <= 0 ? lastSlideIndex : boundedIndex - 1;
-    });
+    resetTrack();
   };
 
   return (
     <section
       id="portfolio"
       className="scroll-mt-24 border-t border-[#E5DFD5] py-20 dark:border-[#272A33] sm:py-28"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocusCapture={() => setIsPaused(true)}
-      onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) {
-          setIsPaused(false);
-        }
-      }}
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <ScrollReveal className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
@@ -158,7 +276,7 @@ export default function PortfolioSection() {
             <button
               type="button"
               onClick={() => moveSlide(-1)}
-              disabled={lastSlideIndex === 0}
+              disabled={!loopable}
               aria-label="Previous portfolio projects"
               className="button-icon inline-flex h-9 w-9 items-center justify-center rounded-full"
             >
@@ -167,34 +285,39 @@ export default function PortfolioSection() {
 
             <div className="min-w-0 overflow-hidden">
             <div
-              className="flex items-stretch gap-7 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+              onTransitionEnd={handleTrackTransitionEnd}
+              className={`flex items-stretch gap-7 ${
+                isTransitionEnabled
+                  ? "transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  : "transition-none"
+              } motion-reduce:transition-none`}
               style={{
-                transform: `translateX(calc(-${(currentIndex * 100) / slidesPerView}% - ${(currentIndex * SLIDE_GAP) / slidesPerView}px))`,
+                transform: `translateX(calc(-${((cloneCount + activeIndex) * 100) / cardColumns}% - ${((cloneCount + activeIndex) * SLIDE_GAP) / cardColumns}px))`,
               }}
             >
-          {filteredProjects.map((project, index) => (
+          {trackSlides.map(({ project, index, clone }) => (
             <article
-              key={project.slug}
+              key={`${project.slug}-${clone ?? "original"}`}
               role="group"
               aria-roledescription="slide"
               aria-label={`${index + 1} of ${filteredProjects.length}`}
               className="group flex min-h-[38.8125rem] min-w-0 shrink-0 flex-col overflow-hidden rounded-3xl border border-[#E5DFD5] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#C85A32]/50 hover:shadow-xl md:min-h-[37.5625rem] lg:min-h-[36.75rem] dark:border-[#272A33] dark:bg-[#15171C] dark:hover:border-[#E87A54]/50"
               style={{
-                flexBasis: `calc((100% - ${SLIDE_GAP * (slidesPerView - 1)}px) / ${slidesPerView})`,
+                flexBasis: `calc((100% - ${SLIDE_GAP * (cardColumns - 1)}px) / ${cardColumns})`,
               }}
             >
               {/* Image Preview */}
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F1ECE4] dark:bg-[#1E2128]">
+              <div className="relative isolate aspect-[4/3] w-full overflow-hidden bg-[#F1ECE4] dark:bg-[#1E2128]">
                 <Image
                   src={project.image}
                   alt={`${project.title} — ${project.categoryLabel}`}
                   fill
                   sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  className="block h-full w-full object-cover"
                 />
 
                 {/* Hover Quick Actions */}
-                <div className="absolute inset-0 flex items-end justify-between bg-gradient-to-t from-[#0C0D10]/70 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                <div className="portfolio-image-overlay absolute inset-0 box-border h-full w-full flex items-end justify-between bg-[#0C0D10]/30 bg-gradient-to-t from-[#0C0D10]/70 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 max-[374px]:flex-col max-[374px]:items-stretch max-[374px]:justify-end max-[374px]:gap-1">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
@@ -270,7 +393,7 @@ export default function PortfolioSection() {
             <button
               type="button"
               onClick={() => moveSlide(1)}
-              disabled={lastSlideIndex === 0}
+              disabled={!loopable}
               aria-label="Next portfolio projects"
               className="button-icon inline-flex h-9 w-9 items-center justify-center rounded-full"
             >

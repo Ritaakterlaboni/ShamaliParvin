@@ -4,7 +4,7 @@ export const SITE_META = {
   tagline:
     "Helping ambitious brands scale organic visibility, high-ROAS paid acquisition, Shopify conversions, and server-side analytics accuracy.",
   location: "Dhaka & Remote Worldwide",
-  email: "hello@shamaliparvin.com",
+  email: "shamaliparvin.bd@gmail.com",
   availability: "Available for Q1 2027 growth partnerships",
   socials: [
     { label: "LinkedIn", href: "https://linkedin.com/in/shamaliparvin", handle: "/in/shamaliparvin" },
