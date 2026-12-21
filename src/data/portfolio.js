@@ -394,24 +394,27 @@ export const TOOLKIT = [
 
 export const TESTIMONIALS = [
   {
-    id: "t1",
-    quote:
-      "Shamali connects paid media strategy with clean server-side tracking better than anyone we have worked with. Once our GA4 and CAPI signals were aligned, scaling ad spend became predictable.",
-    author: "Client Partnership",
-    title: "E-Commerce Growth",
+    id: "maya-ellis",
+    name: "Maya Ellis",
+    title: "Marketing Manager, Northline Studio",
+    rating: 5,
+    review: "The team understood our goals and delivered a clean, easy-to-use website.",
+    photo: "/images/testimonials/maya-ellis.jpg",
   },
   {
-    id: "t2",
-    quote:
-      "From restructuring our Google Ads Shopping feed to optimizing our Shopify product pages, every recommendation was grounded in conversion data rather than guesswork.",
-    author: "Client Partnership",
-    title: "Marketing & Conversion Strategy",
+    id: "daniel-reed",
+    name: "Daniel Reed",
+    title: "Founder, Cedar Works",
+    rating: 5,
+    review: "The process was smooth, and the final design was exactly what we needed.",
+    photo: "/images/testimonials/daniel-reed.jpg",
   },
   {
-    id: "t3",
-    quote:
-      "Her AI-powered SEO roadmap gave us a clear content and technical priority plan that supported our paid campaigns instead of competing with them.",
-    author: "Client Partnership",
-    title: "Organic Growth Strategy",
+    id: "sofia-bennett",
+    name: "Sofia Bennett",
+    title: "Project Lead, Harbor Creative",
+    rating: 4,
+    review: "The team communicated clearly and made the revisions quickly.",
+    photo: "/images/testimonials/sofia-bennett.jpg",
   },
 ];

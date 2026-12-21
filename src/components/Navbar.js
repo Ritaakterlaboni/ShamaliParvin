@@ -145,7 +145,7 @@ export default function Navbar() {
           className="group inline-flex items-center gap-3 text-lg font-semibold tracking-tight text-[#141413] dark:text-[#F4F1EA]"
           onClick={(e) => scrollToSection(e, "hero")}
         >
-          <BrandLogo size={38} showRing={false} />
+          <BrandLogo size={38} showRing={false} showTooltip={false} />
           <span className="flex flex-col leading-none">
             <span className="text-[15px] font-semibold tracking-tight">Shamali Parvin</span>
             <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5A5751] dark:text-[#A29E95]">

@@ -184,15 +184,14 @@
 }
 
 @media (min-width: 768px) {
-  .portfolio-track[data-columns="2"],
-  .portfolio-track[data-columns="3"] {
+  .portfolio-track {
     --portfolio-card-basis: calc((100% - 1.75rem) / 2);
     --portfolio-slide-step: calc((100% + 1.75rem) / 2);
   }
 }
 
 @media (min-width: 1024px) {
-  .portfolio-track[data-columns="3"] {
+  .portfolio-track {
     --portfolio-card-basis: calc((100% - 3.5rem) / 3);
     --portfolio-slide-step: calc((100% + 1.75rem) / 3);
   }

@@ -38,7 +38,7 @@ export default function PortfolioSection() {
         );
   const projectCount = filteredProjects.length;
   const visibleCount = Math.max(1, Math.min(slidesPerView, projectCount));
-  const loopable = projectCount > 1;
+  const loopable = projectCount > visibleCount;
   const cloneCount = loopable
     ? Math.min(MAX_SLIDES_PER_VIEW, projectCount)
     : 0;
@@ -265,21 +265,15 @@ export default function PortfolioSection() {
           aria-roledescription="carousel"
           aria-label="Selected portfolio projects"
         >
-          <div className="mb-5 flex items-center justify-between gap-4">
-            <p className="text-xs font-semibold text-[#5A5751] dark:text-[#A29E95]" aria-live="polite">
-              Showing {filteredProjects.length ? currentIndex + 1 : 0}–
-              {Math.min(currentIndex + visibleCount, filteredProjects.length)} of{" "}
-              {filteredProjects.length} projects
-            </p>
-          </div>
 
-          <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 sm:gap-4">
+
+          <div className="grid grid-cols-[2rem_minmax(0,1fr)_2rem] items-center gap-0.5 px-0.5 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-4 md:px-0">
             <button
               type="button"
               onClick={() => moveSlide(-1)}
               disabled={!loopable}
               aria-label="Previous portfolio projects"
-              className="button-icon inline-flex h-9 w-9 items-center justify-center rounded-full"
+              className="button-icon inline-flex h-8 w-8 items-center justify-center rounded-full md:h-9 md:w-9"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
@@ -287,8 +281,7 @@ export default function PortfolioSection() {
             <div className="min-w-0 overflow-hidden">
             <div
               onTransitionEnd={handleTrackTransitionEnd}
-              data-columns={Math.min(MAX_SLIDES_PER_VIEW, projectCount)}
-              className={`portfolio-track flex items-stretch gap-7 ${
+              className={`portfolio-track flex items-stretch gap-7 max-md:items-start ${
                 isTransitionEnabled
                   ? "transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   : "transition-none"
@@ -303,7 +296,7 @@ export default function PortfolioSection() {
               role="group"
               aria-roledescription="slide"
               aria-label={`${index + 1} of ${filteredProjects.length}`}
-              className="portfolio-slide group flex min-h-[38.8125rem] min-w-0 shrink-0 flex-col overflow-hidden rounded-3xl border border-[#E5DFD5] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#C85A32]/50 hover:shadow-xl md:min-h-[37.5625rem] lg:min-h-[36.75rem] dark:border-[#272A33] dark:bg-[#15171C] dark:hover:border-[#E87A54]/50"
+              className="portfolio-slide group flex min-h-[38.8125rem] min-w-0 shrink-0 flex-col overflow-hidden rounded-3xl border border-[#E5DFD5] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#C85A32]/50 hover:shadow-xl max-md:min-h-0 md:min-h-[37.5625rem] lg:min-h-[36.75rem] dark:border-[#272A33] dark:bg-[#15171C] dark:hover:border-[#E87A54]/50"
             >
               {/* Image Preview */}
               <div className="relative isolate aspect-[4/3] w-full overflow-hidden bg-[#F1ECE4] dark:bg-[#1E2128]">
@@ -342,7 +335,7 @@ export default function PortfolioSection() {
               </div>
 
               {/* Card Body */}
-              <div className="flex flex-1 flex-col justify-between p-6">
+              <div className="flex flex-1 flex-col justify-between p-6 max-md:flex-initial max-md:justify-start max-md:pt-4 max-md:pb-3">
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C85A32] dark:text-[#E87A54]">
@@ -367,12 +360,12 @@ export default function PortfolioSection() {
                   </p>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-[#E5DFD5] pt-4 dark:border-[#272A33]">
-                  <div className="flex flex-wrap gap-1.5">
+                <div className="mt-5 flex items-center justify-between border-t border-[#E5DFD5] pt-4 dark:border-[#272A33] max-md:mt-2 max-md:pt-2">
+                  <div className="flex flex-wrap gap-1.5 max-md:min-w-0 max-md:flex-1 max-md:flex-nowrap max-md:gap-1">
                     {project.stack.slice(0, 2).map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-full bg-[#F1ECE4] px-2.5 py-0.5 text-[11px] font-semibold text-[#141413] dark:bg-[#1E2128] dark:text-[#F4F1EA]"
+                        className="rounded-full bg-[#F1ECE4] px-2.5 py-0.5 text-[11px] font-semibold text-[#141413] dark:bg-[#1E2128] dark:text-[#F4F1EA] max-md:min-w-0 max-md:flex-1 max-md:break-words max-md:px-1.5 max-md:text-center max-md:text-[10px]"
                       >
                         {tech}
                       </span>
@@ -382,7 +375,7 @@ export default function PortfolioSection() {
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="button-text inline-flex items-center gap-1 text-xs font-semibold"
+                    className="button-text hidden items-center gap-1 text-xs font-semibold md:inline-flex"
                   >
                     <span>Details</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -399,7 +392,7 @@ export default function PortfolioSection() {
               onClick={() => moveSlide(1)}
               disabled={!loopable}
               aria-label="Next portfolio projects"
-              className="button-icon inline-flex h-9 w-9 items-center justify-center rounded-full"
+              className="button-icon inline-flex h-8 w-8 items-center justify-center rounded-full md:h-9 md:w-9"
             >
               <ArrowRight className="h-4 w-4" />
             </button>
