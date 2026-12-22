@@ -113,6 +113,7 @@ export default async function ProjectDetailPage({ params }) {
             src={project.image}
             alt={project.title}
             fill
+            unoptimized
             priority
             sizes="(max-width: 1024px) 100vw, 960px"
             className="object-cover"

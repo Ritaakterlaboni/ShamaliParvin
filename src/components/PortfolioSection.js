@@ -304,6 +304,7 @@ export default function PortfolioSection() {
                   src={project.image}
                   alt={`${project.title} — ${project.categoryLabel}`}
                   fill
+                  unoptimized
                   sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
                   className="block h-full w-full object-cover"
                 />
@@ -427,6 +428,7 @@ export default function PortfolioSection() {
                 src={selectedProject.image}
                 alt={selectedProject.title}
                 fill
+                unoptimized
                 sizes="(max-width: 768px) 100vw, 768px"
                 className="object-cover"
               />
