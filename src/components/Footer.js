@@ -19,7 +19,7 @@ export default function Footer() {
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
 
-        <div className="grid grid-cols-1 gap-y-9 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-[1.8fr_0.8fr_0.8fr_0.6fr] lg:gap-x-6">
+        <div className="grid grid-cols-1 gap-y-9 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-[1.5fr_0.8fr_0.8fr_0.6fr] lg:gap-x-6">
 
           {/* First Column - Brand */}
           <div className="flex flex-col items-start">
