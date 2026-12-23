@@ -65,7 +65,7 @@ export default function TestimonialSlider({
           <p
             className={`section-eyebrow text-[#C85A32] dark:text-[#E87A54] ${styles.eyebrow}`}
           >
-            TESTIMONIALS
+            06 / TESTIMONIALS
           </p>
           <h3 id="testimonial-heading" className="section-title mt-3 text-3xl text-[#141413] dark:text-[#F4F1EA] sm:text-4xl">
             {heading}

@@ -94,7 +94,7 @@ export default function ContactSection() {
           {/* Left Column: Direct Details */}
           <ScrollReveal className="lg:col-span-5">
             <p className="section-eyebrow text-[#C85A32] dark:text-[#E87A54]">
-              06 / Start a Growth Conversation
+              07 / Start a Growth Conversation
             </p>
             <h2 className="section-title section-title-manrope mt-3 text-3xl text-[#141413] dark:text-[#F4F1EA] sm:text-4xl lg:text-5xl">
               Let&apos;s scale your{" "}
