@@ -53,14 +53,14 @@ export default function ExperienceSection() {
               Marketing Stack
             </p>
             <h2 className="section-title mt-3 text-3xl text-[#141413] dark:text-[#F4F1EA] sm:text-4xl">
-              Platforms &amp; growth tools.
+              Digital Marketing Platforms &amp; growth tools.
             </h2>
 
-            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-1">
+            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-1 ">
               {TOOLKIT.map((group) => (
                 <div
                   key={group.group}
-                  className="rounded-3xl border border-[#E5DFD5] bg-[#FAF8F5] p-6 dark:border-[#272A33] dark:bg-[#15171C]"
+                  className="rounded-3xl border border-[#E5DFD5] bg-[#FAF8F5] p-6 dark:border-[#272A33] dark:bg-[#15171C] hover:border-[#E87A54]/50 dark:hover:border-[#E87A54]/50"
                 >
                   <h3 className="section-title-manrope text-xl font-semibold text-[#141413] dark:text-[#F4F1EA]">
                     {group.group}

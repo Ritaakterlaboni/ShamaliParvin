@@ -72,7 +72,7 @@ export default function TestimonialSlider({
           </h3>
         </div>
 
-        <div className={styles.cards}>
+        <div className={`  ${styles.cards}`}>
           {orderedTestimonials.map(({ testimonial, slideIndex }) => (
             <article key={testimonial.id} className={styles.card}>
 

@@ -32,15 +32,19 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  min-height: 34rem;
+  min-height: 4rem;
   place-items: center;
   overflow: hidden;
-  padding: 3.75rem 4rem 3.25rem;
+  padding: 0rem 2rem 3.75rem;
   border: 1px solid var(--button-border);
   border-radius: 2rem;
   background: var(--button-surface);
   box-shadow: 0 1.5rem 4.5rem -2.7rem rgb(0 0 0 / 28%);
   text-align: center;
+  border: 1px solid transparent;
+}
+.card:hover {
+  border: 1px solid rgba(232, 122, 84, 0.5);
 }
 
 .counter {
